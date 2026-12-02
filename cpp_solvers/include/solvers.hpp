@@ -8,8 +8,8 @@ Result solver_2025_01(const std::string &input);
 Result solver_2025_02(const std::string &input);
 Result solver_2025_03(const std::string &input);
 Result solver_2025_04(const std::string &input);
-Result solver_2025_06(const std::string &input);
 Result solver_2025_05(const std::string &input);
+Result solver_2025_06(const std::string &input);
 Result solver_2025_08(const std::string &input);
 
 Result solver_2026_01(const std::string &input);

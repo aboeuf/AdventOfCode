@@ -7,14 +7,31 @@ class StandardBoxes:
     def __init__(self, window_icon: QIcon):
         self.window_icon = window_icon
 
-    def ask(self, title: str, question: str) -> bool:
+    def ask(
+        self,
+        title: str,
+        question: str,
+        *,
+        default_button: QMessageBox.StandardButton = QMessageBox.StandardButton.Yes,
+    ) -> bool:
+        """
+        Show a Yes/No confirmation dialog.
+
+        Args:
+            title: The dialog title.
+            question: The confirmation message.
+            default_button: The button activated by pressing Enter.
+
+        Returns:
+            Whether the user chose Yes.
+        """
         msg_box = QMessageBox()
         msg_box.setWindowIcon(self.window_icon)
         msg_box.setIcon(QMessageBox.Icon.Question)
         msg_box.setWindowTitle(title)
         msg_box.setText(question)
         msg_box.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
-        msg_box.setDefaultButton(QMessageBox.Yes)
+        msg_box.setDefaultButton(default_button)
         answer = msg_box.exec()
         return answer == QMessageBox.Yes
 

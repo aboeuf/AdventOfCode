@@ -9,3 +9,4 @@ venv/*
 *.files
 *.includes
 *.user
+*compile_commands.json

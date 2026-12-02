@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 
 THIS_DIR = os.path.abspath(os.path.join(__file__, os.pardir))
 PROJECT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
@@ -35,6 +36,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QHeaderView,
     QMainWindow,
+    QMessageBox,
     QTableWidgetItem,
     QVBoxLayout,
 )
@@ -44,6 +46,7 @@ from traceback import print_exception
 from .ui.ui_main_window import Ui_MainWindow
 from .web_utils import DOMAIN_NAME, get_cookies_from_chrome, get_url
 from gui.leaderboards import Leaderboards
+from gui.solver_template import create_solver, solver_source
 
 
 def read_css() -> str:
@@ -82,6 +85,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.copy_part_two_push_button.setIcon(self.icons["copy"])
         self.new_input_push_button.setIcon(self.icons["new"])
         self.delete_input_push_button.setIcon(self.icons["delete"])
+        self.new_solver_push_button.setIcon(self.icons["new"])
+        self.new_solver_push_button.setToolTip("Create a C++ solver template")
+        self.new_solver_push_button.setAccessibleName("Create C++ solver")
+        self.new_solver_push_button.setEnabled(False)
 
         self.config = None
         self.cookies = get_cookies_from_chrome()
@@ -140,6 +147,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.io_plain_text_edit.textChanged.connect(self.on_custom_input_text_changed)
         self.solvers_combo_box.currentIndexChanged.connect(self.show_input)
         self.solve_push_button.clicked.connect(self.solve)
+        self.new_solver_push_button.clicked.connect(self._create_cpp_solver)
         self.copy_part_one_push_button.clicked.connect(
             lambda: QApplication.clipboard().setText(self.part_one_line_edit.text())
         )
@@ -328,7 +336,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         problem = self.current_problem()
         self.web_engine_view.setHtml(HTML_HEADER + problem["html"] + "</body></html>")
         self.solvers_combo_box.clear()
-        if aoc.has_solver(self.config["year"], self.config["day"]):
+        has_cpp_solver: bool = aoc.has_solver(self.config["year"], self.config["day"])
+        self.new_solver_push_button.setEnabled(
+            not has_cpp_solver and not self._cpp_solver_source().exists()
+        )
+        if has_cpp_solver:
             self.solvers_combo_box.addItem("[C++]")
         if self.py_solvers.has(self.config["year"], self.config["day"]):
             self.solvers_combo_box.addItem("[Python]")
@@ -354,6 +366,36 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 ),
                 len(problem["custom_inputs"]) if "custom_inputs" in problem else 0,
             )
+        )
+
+    def _cpp_solver_source(self) -> Path:
+        return solver_source(
+            Path(PROJECT_DIR) / "cpp_solvers", self.config["year"], self.config["day"]
+        )
+
+    def _create_cpp_solver(self) -> None:
+        year: int = self.config["year"]
+        day: int = self.config["day"]
+        cpp_dir: Path = Path(PROJECT_DIR) / "cpp_solvers"
+        if aoc.has_solver(year, day) or self._cpp_solver_source().exists():
+            self.new_solver_push_button.setEnabled(False)
+            return
+        if not self.boxes.ask(
+            "Create C++ Solver",
+            f"Create and register a C++ solver template for {year} Day {day}?",
+            default_button=QMessageBox.StandardButton.No,
+        ):
+            return
+        try:
+            source: Path = create_solver(cpp_dir, year, day)
+        except (OSError, ValueError) as error:
+            self.boxes.warn(f"Could not create the C++ solver. {error}")
+            return
+
+        self.new_solver_push_button.setEnabled(False)
+        self.show_status(
+            f"Created {source.relative_to(cpp_dir.parent)}. "
+            "Run ./cli.py configure cpp and restart to load it."
         )
 
     def show_input(self) -> None:
