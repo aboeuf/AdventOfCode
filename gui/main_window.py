@@ -36,12 +36,14 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QMainWindow,
     QTableWidgetItem,
+    QVBoxLayout,
 )
 from .session import Session
 from solvers import Solvers
 from traceback import print_exception
 from .ui.ui_main_window import Ui_MainWindow
 from .web_utils import DOMAIN_NAME, get_cookies_from_chrome, get_url
+from gui.leaderboards import Leaderboards
 
 
 def read_css() -> str:
@@ -92,6 +94,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.config = Configuration()
         self.session = Session(self.config, self.cookies)
+        leaderboards_layout = QVBoxLayout(self.leaderboards_tab)
+        self.leaderboards = Leaderboards(
+            self.config.setdefault("leaderboards", {}),
+            self.config["year"],
+            (self.cookies or {}).get("session", ""),
+            self.leaderboards_tab,
+            icons=self.icons,
+        )
+        leaderboards_layout.addWidget(self.leaderboards)
 
         session_filepath = self.config["session_path"]
         if session_filepath is not None:
@@ -300,6 +311,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def on_year_changed(self) -> None:
         self.config["year"] = int(self.year_combo_box.currentText())
+        self.leaderboards.set_year(self.config["year"])
         self.day_combo_box.blockSignals(True)
         self.day_combo_box.clear()
         for day in sorted(self.session[self.config["year"]].keys()):
@@ -445,16 +457,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             for day in sorted(self.session[year].keys()):
                 row = day - 1
                 problem = self.session[year][day]
-                nb_stars = problem.nb_stars()
                 item = QStandardItem()
                 icons = [
-                    self.icons[
-                        "{}_star".format(
-                            "green"
-                            if nb_stars == 2
-                            else ("orange" if nb_stars == 1 else "red")
-                        )
-                    ],
+                    self.icons.progress_star(problem.nb_stars()),
                     self.icons[
                         "{}cpp".format("" if aoc.has_solver(year, day) else "no_")
                     ],

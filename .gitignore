@@ -2,3 +2,10 @@ AdventOfCode.*
 build/*
 *__pycache__*
 venv/*
+*.cflags
+*.config
+*.creator
+*.cxxflags
+*.files
+*.includes
+*.user
