@@ -1,29 +1,10 @@
 #pragma once
 
 #include <functional>
+#include <geometry.hpp>
 #include <utils.hpp>
 
 namespace aoc {
-
-struct Position {
-  double x;
-  double y;
-};
-
-struct Pose {
-  Position position;
-  double orientation;
-};
-
-struct Rectangle {
-  Pose center;
-  double width;
-  double length;
-};
-
-struct Polygon {
-  std::vector<Position> points;
-};
 
 struct DisplayStyle {
   double edge_line_width;
