@@ -9,6 +9,7 @@ add_library(cpp_solvers
     src/2025/solver_2025_08.cpp
     src/2026/solver_2026_01.cpp
     src/2026/solver_2026_02.cpp
+    src/2026/solver_2026_03.cpp
     src/aoc.cpp
     src/converters.cpp
     src/geometry.cpp
