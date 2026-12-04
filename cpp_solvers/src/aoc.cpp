@@ -3,6 +3,7 @@
 namespace aoc {
 
 const auto solvers = std::unordered_map<int, std::unordered_map<int, Solver>>{
+    {2015, {{1, solver_2015_01}}},
     {2025,
      {{1, solver_2025_01},
       {2, solver_2025_02},
