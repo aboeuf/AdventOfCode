@@ -1,6 +1,7 @@
 add_library(cpp_solvers
   STATIC
     src/2015/solver_2015_01.cpp
+    src/2015/solver_2015_02.cpp
     src/2025/solver_2025_01.cpp
     src/2025/solver_2025_02.cpp
     src/2025/solver_2025_03.cpp

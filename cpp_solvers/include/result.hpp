@@ -26,6 +26,8 @@ struct Result {
   Result() : success{true} {}
 
   Result(const std::string &error_message) : success{false} {
+    part_one_solution = "ERROR";
+    part_two_solution = "ERROR";
     output.emplace_back(error_message);
   }
 
