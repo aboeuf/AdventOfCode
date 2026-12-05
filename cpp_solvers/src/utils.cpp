@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
+#include <regex>
 #include <sstream>
 #include <string>
 
@@ -75,6 +76,37 @@ std::string computeMD5(const std::string &input) {
         << static_cast<int>(byte);
   }
   return oss.str();
+}
+
+RegExMatches::RegExMatches(const std::string &pattern, const std::string &str,
+                           std::size_t nb_expected_matches)
+    : m_nb_expected_matches{nb_expected_matches} {
+  auto regex_pattern = std::regex(pattern);
+  auto matches = std::smatch{};
+  if (std::regex_match(str, matches, regex_pattern) and matches.size() > 1u) {
+    m_captured.reserve(matches.size() - 1u);
+    for (auto i = 1u; i < matches.size(); ++i) {
+      m_captured.emplace_back(std::move(matches[i]));
+    }
+  }
+}
+
+std::size_t RegExMatches::nbMatches() const { return m_captured.size(); }
+
+std::size_t RegExMatches::nbExpectedMatches() const {
+  return m_nb_expected_matches;
+}
+
+const std::vector<std::string> &RegExMatches::captured() const {
+  return m_captured;
+}
+
+RegExMatches::operator bool() const noexcept {
+  return m_captured.size() == m_nb_expected_matches;
+}
+
+const std::string &RegExMatches::operator[](const std::size_t i) const {
+  return m_captured[i];
 }
 
 } // namespace aoc

@@ -25,28 +25,12 @@ public:
       return;
     }
     if (input == "[oct]") {
-      m_action = [](Int value) { return aoc::convertFromBase10(value, 8u); };
+      m_action = [](Int value) { return aoc::convertFromBase10(value, 8); };
       return;
     }
-    auto captured = std::vector<Int>{};
-    const auto matches_pattern = [&input,
-                                  &captured](const std::string &pattern,
-                                             const std::size_t expected) {
-      captured.clear();
-      auto regex_pattern = std::regex(pattern);
-      auto matches = std::smatch{};
-      if (std::regex_match(input, matches, regex_pattern)) {
-        captured.reserve(matches.size());
-        for (auto i = 1u; i < matches.size(); ++i) {
-          captured.emplace_back(aoc::toULongLongInt(matches[i]));
-        }
-        return captured.size() == expected;
-      }
-      return false;
-    };
-    if (matches_pattern(R"(\[(\d+)\])", 1u)) {
-      const auto captured_value = captured[0];
-      const auto captured_value_str = std::to_string(captured_value);
+    if (const auto matches = aoc::RegExMatches(R"(\[(\d+)\])", input, 1)) {
+      const auto captured_value_str = matches[0];
+      const auto captured_value = aoc::toULongLongInt(captured_value_str);
       m_action = [captured_value, captured_value_str](Int value) {
         if (value == 0u) {
           return captured_value;
@@ -55,23 +39,24 @@ public:
       };
       return;
     }
-    if (matches_pattern(R"(\[\*(\d+)\])", 1u)) {
-      const auto captured_value = captured[0];
+    if (const auto matches = aoc::RegExMatches(R"(\[\*(\d+)\])", input, 1)) {
+      const auto captured_value = aoc::toULongLongInt(matches[0]);
       m_action = [captured_value](Int value) { return value * captured_value; };
       return;
     }
-    if (matches_pattern(R"(\[/(\d+)\])", 1u)) {
-      const auto captured_value = captured[0];
+    if (const auto matches = aoc::RegExMatches(R"(\[/(\d+)\])", input, 1)) {
+      const auto captured_value = aoc::toULongLongInt(matches[0]);
       m_action = [captured_value](Int value) { return value / captured_value; };
       return;
     }
-    if (matches_pattern(R"(\[(\d+)->(\d+)\])", 2u)) {
-      if (captured[0] == captured[1]) {
+    if (const auto matches =
+            aoc::RegExMatches(R"(\[(\d+)->(\d+)\])", input, 2)) {
+      if (matches[0] == matches[1]) {
         m_action = [](Int value) { return value; };
         return;
       }
-      const auto src = std::to_string(captured[0]);
-      const auto dest = std::to_string(captured[1]);
+      const auto src = matches[0];
+      const auto dest = matches[1];
       m_action = [src, dest](Int value) {
         auto value_str = std::to_string(value);
         auto pos = value_str.find_first_of(src);
