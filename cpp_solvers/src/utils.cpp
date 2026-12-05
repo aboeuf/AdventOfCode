@@ -1,6 +1,12 @@
 #include <utils.hpp>
 
 #include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+#include <boost/hash2/md5.hpp>
 
 namespace aoc {
 
@@ -57,6 +63,18 @@ std::string repeatedString(const std::string &str, std::size_t n) {
     res += str;
   }
   return res;
+}
+
+std::string computeMD5(const std::string &input) {
+  auto hasher = boost::hash2::md5_128{};
+  hasher.update(input.data(), input.size());
+  const auto digest = hasher.result();
+  auto oss = std::ostringstream{};
+  for (const auto byte : digest) {
+    oss << std::hex << std::setw(2) << std::setfill('0')
+        << static_cast<int>(byte);
+  }
+  return oss.str();
 }
 
 } // namespace aoc

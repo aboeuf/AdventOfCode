@@ -16,4 +16,6 @@ void remove(std::string &str, const std::string &pattern);
 
 std::string repeatedString(const std::string &str, std::size_t n);
 
+std::string computeMD5(const std::string &input);
+
 } // namespace aoc
