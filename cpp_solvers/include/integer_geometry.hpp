@@ -25,18 +25,6 @@ struct IPosition {
   IPosition operator/(Int scalar) const;
   IPosition &operator/=(Int scalar);
 
-  IPosition north() const;
-  void goNorth();
-
-  IPosition south() const;
-  void goSouth();
-
-  IPosition east() const;
-  void goEast();
-
-  IPosition west() const;
-  void goWest();
-
   friend std::size_t hash_value(const IPosition &pos);
 
   Int x{0};
