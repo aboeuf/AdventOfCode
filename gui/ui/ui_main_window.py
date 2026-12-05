@@ -248,6 +248,9 @@ class Ui_MainWindow(object):
         sizePolicy8.setVerticalStretch(0)
         sizePolicy8.setHeightForWidth(self.io_plain_text_edit.sizePolicy().hasHeightForWidth())
         self.io_plain_text_edit.setSizePolicy(sizePolicy8)
+        font = QFont()
+        font.setFamilies([u"Courier"])
+        self.io_plain_text_edit.setFont(font)
         self.io_plain_text_edit.setReadOnly(True)
 
         self.solver_widget_layout.addWidget(self.io_plain_text_edit)

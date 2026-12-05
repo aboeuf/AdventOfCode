@@ -1,7 +1,17 @@
 add_library(cpp_solvers
   STATIC
+    include/aoc.hpp
+    include/base_conversion.hpp
+    include/converters.hpp
+    include/geometry.hpp
+    include/integer_geometry.hpp
+    include/parsers.hpp
+    include/result.hpp
+    include/solvers.hpp
+    include/utils.hpp
     src/2015/solver_2015_01.cpp
     src/2015/solver_2015_02.cpp
+    src/2015/solver_2015_03.cpp
     src/2025/solver_2025_01.cpp
     src/2025/solver_2025_02.cpp
     src/2025/solver_2025_03.cpp
@@ -13,9 +23,11 @@ add_library(cpp_solvers
     src/2026/solver_2026_02.cpp
     src/2026/solver_2026_03.cpp
     src/2026/solver_2026_04.cpp
+    src/2026/solver_2026_05.cpp
     src/aoc.cpp
     src/converters.cpp
     src/geometry.cpp
+    src/integer_geometry.cpp
     src/parsers.cpp
     src/utils.cpp
 )
@@ -29,7 +41,7 @@ find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 set(boost_python_component python${Python3_VERSION_MAJOR}${Python3_VERSION_MINOR})
 find_package(Boost CONFIG REQUIRED COMPONENTS ${boost_python_component})
 
-add_library(aoc_bindings MODULE src/bindings.cpp)
+add_library(aoc_bindings MODULE src/bindings.cpp src/integer_geometry.cpp)
 
 set_target_properties(aoc_bindings PROPERTIES OUTPUT_NAME "aoc")
 

@@ -6,6 +6,7 @@ namespace aoc {
 
 Result solver_2015_01(const std::string &input);
 Result solver_2015_02(const std::string &input);
+Result solver_2015_03(const std::string &input);
 
 Result solver_2025_01(const std::string &input);
 Result solver_2025_02(const std::string &input);
@@ -19,5 +20,6 @@ Result solver_2026_01(const std::string &input);
 Result solver_2026_02(const std::string &input);
 Result solver_2026_03(const std::string &input);
 Result solver_2026_04(const std::string &input);
+Result solver_2026_05(const std::string &input);
 
 } // namespace aoc

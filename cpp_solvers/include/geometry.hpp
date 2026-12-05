@@ -8,6 +8,8 @@ struct Position {
   Position() = default;
   Position(double x, double y);
 
+  bool operator==(const Position &other) const;
+
   Position operator+(const Position &other) const;
   Position &operator+=(const Position &other);
 
