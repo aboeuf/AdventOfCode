@@ -20,6 +20,12 @@ IPosition &IPosition::operator+=(const IPosition &other) {
   return *this;
 }
 
+IPosition &IPosition::operator-() {
+  x *= -1;
+  y *= -1;
+  return *this;
+}
+
 IPosition IPosition::operator-(const IPosition &other) const {
   return IPosition{x - other.x, y - other.y};
 }

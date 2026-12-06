@@ -23,7 +23,8 @@ const auto solvers = std::unordered_map<int, std::unordered_map<int, Solver>>{
       {2, solver_2026_02},
       {3, solver_2026_03},
       {4, solver_2026_04},
-      {5, solver_2026_05}}}};
+      {5, solver_2026_05},
+      {6, solver_2026_06}}}};
 
 bool hasSolver(int year, int day) {
   const auto year_it = solvers.find(year);
