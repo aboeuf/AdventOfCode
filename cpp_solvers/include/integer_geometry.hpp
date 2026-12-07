@@ -36,6 +36,8 @@ struct IPosition {
 
 } // namespace aoc
 
+aoc::IPosition operator*(aoc::IPosition::Int scalar, const aoc::IPosition &pos);
+
 namespace std {
 
 template <> struct hash<aoc::IPosition> {

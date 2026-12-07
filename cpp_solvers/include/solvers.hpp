@@ -25,5 +25,6 @@ Result solver_2026_03(const std::string &input);
 Result solver_2026_04(const std::string &input);
 Result solver_2026_05(const std::string &input);
 Result solver_2026_06(const std::string &input);
+Result solver_2026_07(const std::string &input);
 
 } // namespace aoc

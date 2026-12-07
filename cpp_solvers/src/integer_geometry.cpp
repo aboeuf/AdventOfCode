@@ -63,11 +63,12 @@ std::size_t hash_value(const IPosition &pos) {
   return seed;
 }
 
-IPosition operator*(IPosition::Int scalar, const IPosition &position) {
-  return position * scalar;
-}
-
 } // namespace aoc
+
+aoc::IPosition operator*(const aoc::IPosition::Int scalar,
+                         const aoc::IPosition &pos) {
+  return pos * scalar;
+}
 
 namespace std {
 
