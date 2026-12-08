@@ -3,9 +3,11 @@ add_library(cpp_solvers
     include/aoc.hpp
     include/base_conversion.hpp
     include/converters.hpp
+    include/dcel.hpp
     include/details/linear_system.ipp
     include/geometry.hpp
     include/integer_geometry.hpp
+    include/integer_plannar_arrangement.hpp
     include/linear_system.hpp
     include/parsers.hpp
     include/result.hpp
@@ -37,6 +39,7 @@ add_library(cpp_solvers
     src/geometry.cpp
     src/integer_geometry.cpp
     src/parsers.cpp
+    src/integer_plannar_arrangement.cpp
     src/utils.cpp
 )
 
