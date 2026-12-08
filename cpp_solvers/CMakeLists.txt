@@ -31,6 +31,7 @@ add_library(cpp_solvers
     src/2026/solver_2026_05.cpp
     src/2026/solver_2026_06.cpp
     src/2026/solver_2026_07.cpp
+    src/2026/solver_2026_08.cpp
     src/aoc.cpp
     src/converters.cpp
     src/geometry.cpp
