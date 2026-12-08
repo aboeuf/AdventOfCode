@@ -4,50 +4,52 @@
 #include <format>
 #include <functional>
 
-namespace aoc {
+namespace aoc::integer {
 
-struct IPosition {
-  using Int = long long int;
 
-  IPosition() = default;
-  IPosition(Int x, Int y);
+using Int = long long int;
 
-  bool operator==(const IPosition &other) const;
+struct Vector {
+  Vector() = default;
+  Vector(Int x, Int y);
 
-  IPosition operator+(const IPosition &other) const;
-  IPosition &operator+=(const IPosition &other);
+  bool operator==(const Vector &other) const;
 
-  IPosition &operator-();
+  Vector operator+(const Vector &other) const;
+  Vector &operator+=(const Vector &other);
 
-  IPosition operator-(const IPosition &other) const;
-  IPosition &operator-=(const IPosition &other);
+  Vector &operator-();
 
-  IPosition operator*(Int scalar) const;
-  IPosition &operator*=(Int scalar);
+  Vector operator-(const Vector &other) const;
+  Vector &operator-=(const Vector &other);
 
-  IPosition operator/(Int scalar) const;
-  IPosition &operator/=(Int scalar);
+  Vector operator*(Int scalar) const;
+  Vector &operator*=(Int scalar);
 
-  friend std::size_t hash_value(const IPosition &pos);
+  Vector operator/(Int scalar) const;
+  Vector &operator/=(Int scalar);
+
+  friend std::size_t hash_value(const Vector &pos);
 
   Int x{0};
   Int y{0};
 };
 
-} // namespace aoc
+} // namespace aoc::integer
 
-aoc::IPosition operator*(aoc::IPosition::Int scalar, const aoc::IPosition &pos);
+aoc::integer::Vector operator*(aoc::integer::Int scalar,
+                               const aoc::integer::Vector &pos);
 
 namespace std {
 
-template <> struct hash<aoc::IPosition> {
-  std::size_t operator()(const aoc::IPosition &pos) const noexcept;
+template <> struct hash<aoc::integer::Vector> {
+  std::size_t operator()(const aoc::integer::Vector &pos) const noexcept;
 };
 
-template <> struct formatter<aoc::IPosition> {
+template <> struct formatter<aoc::integer::Vector> {
   constexpr auto parse(std::format_parse_context &ctx) { return ctx.begin(); }
 
-  auto format(const aoc::IPosition &pos, std::format_context &ctx) const {
+  auto format(const aoc::integer::Vector &pos, std::format_context &ctx) const {
     return std::format_to(ctx.out(), "({}, {})", pos.x, pos.y);
   }
 };

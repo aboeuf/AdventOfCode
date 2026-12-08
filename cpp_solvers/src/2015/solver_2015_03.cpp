@@ -1,4 +1,3 @@
-#include <integer_geometry.hpp>
 #include <solvers.hpp>
 
 #include <format>
@@ -6,11 +5,11 @@
 
 namespace puzzle_2015_03 {
 
-const auto directions =
-    std::unordered_map<char, aoc::IPosition>{{'^', aoc::IPosition{0, 1}},
-                                             {'>', aoc::IPosition{1, 0}},
-                                             {'v', aoc::IPosition{0, -1}},
-                                             {'<', aoc::IPosition{-1, 0}}};
+const auto directions = std::unordered_map<char, aoc::integer::Vector>{
+    {'^', aoc::integer::Vector{0, 1}},
+    {'>', aoc::integer::Vector{1, 0}},
+    {'v', aoc::integer::Vector{0, -1}},
+    {'<', aoc::integer::Vector{-1, 0}}};
 
 class Directions {
 public:
@@ -28,9 +27,9 @@ public:
       throw std::invalid_argument(
           "number of agents must be at least one (got zero)");
     }
-    auto agents = std::vector<aoc::IPosition>(nb_agents);
-    auto visited_house = std::unordered_set<aoc::IPosition>{};
-    visited_house.insert(aoc::IPosition{});
+    auto agents = std::vector<aoc::integer::Vector>(nb_agents);
+    auto visited_house = std::unordered_set<aoc::integer::Vector>{};
+    visited_house.insert(aoc::integer::Vector{});
     auto agent_it = std::begin(agents);
     for (const auto c : m_directions) {
       const auto dir_it = directions.find(c);

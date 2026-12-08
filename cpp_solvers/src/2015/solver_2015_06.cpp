@@ -1,4 +1,3 @@
-#include <integer_geometry.hpp>
 #include <solvers.hpp>
 
 #include <format>
@@ -46,7 +45,7 @@ struct LightState {
 class Grid {
 public:
   Grid(const std::string &input) {
-    auto grid = std::unordered_map<aoc::IPosition, LightState>{};
+    auto grid = std::unordered_map<aoc::integer::Vector, LightState>{};
     const auto lines = aoc::splitLines(input);
     for (const auto &line : lines) {
       const auto instruction = Instruction{line};
@@ -56,7 +55,7 @@ public:
           instruction.type != Instruction::Type::toggle ? Int{1} : Int{2};
       for (auto x = instruction.xmin; x <= instruction.xmax; ++x) {
         for (auto y = instruction.ymin; y <= instruction.ymax; ++y) {
-          const auto pos = aoc::IPosition{x, y};
+          const auto pos = aoc::integer::Vector{x, y};
           auto it = grid.find(pos);
           if (it == grid.end()) {
             if (is_increasing) {

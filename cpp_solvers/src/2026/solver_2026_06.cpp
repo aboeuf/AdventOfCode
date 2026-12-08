@@ -1,4 +1,3 @@
-#include <integer_geometry.hpp>
 #include <solvers.hpp>
 
 #include <cmath>
@@ -8,8 +7,8 @@
 
 namespace puzzle_2026_06 {
 
-using Position = aoc::IPosition;
-using Int = typename Position::Int;
+using Position = aoc::integer::Vector;
+using Int = aoc::integer::Int;
 using ID = uint;
 using Transform = std::function<Position(const Position &)>;
 

@@ -1,4 +1,3 @@
-#include <integer_geometry.hpp>
 #include <linear_system.hpp>
 #include <solvers.hpp>
 
@@ -6,8 +5,8 @@
 
 namespace puzzle_2026_07 {
 
-using Position = aoc::IPosition;
-using Int = typename Position::Int;
+using Position = aoc::integer::Vector;
+using Int = aoc::integer::Int;
 using Equation = aoc::LinearEquation<Int>;
 using System = aoc::LinearSystem<Int>;
 
@@ -35,8 +34,7 @@ public:
         y_equation.terms[std::format("{}.y", matches[5])] = Int{-1};
         y_equation.constant = aoc::toLongLongInt(matches[3] + matches[4]);
       } else if (const auto matches = aoc::RegExMatches(
-                     R"(([A-Z]+) is between ([A-Z]+) and ([A-Z]+))", line,
-                     3)) {
+                     R"(([A-Z]+) is between ([A-Z]+) and ([A-Z]+))", line, 3)) {
         x_equation.terms[std::format("{}.x", matches[0])] = Int{2};
         x_equation.terms[std::format("{}.x", matches[1])] = Int{-1};
         x_equation.terms[std::format("{}.x", matches[2])] = Int{-1};

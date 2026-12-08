@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <geometry.hpp>
+#include <integer_geometry.hpp>
 #include <utils.hpp>
 
 namespace aoc {
