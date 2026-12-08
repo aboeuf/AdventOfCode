@@ -6,7 +6,6 @@
 
 namespace aoc::integer {
 
-
 using Int = long long int;
 
 struct Vector {
@@ -51,6 +50,57 @@ template <> struct formatter<aoc::integer::Vector> {
 
   auto format(const aoc::integer::Vector &pos, std::format_context &ctx) const {
     return std::format_to(ctx.out(), "({}, {})", pos.x, pos.y);
+  }
+};
+
+} // namespace std
+
+namespace aoc::integer {
+
+class AABB {
+public:
+  AABB() = default;
+  AABB(Int xmin, Int xmax, Int ymin, Int ymax);
+
+  const Int &xmin() const;
+  const Int &xmax() const;
+  const Int &ymin() const;
+  const Int &ymax() const;
+
+  Int width() const;
+  Int height() const;
+
+  Vector bottomLeft() const;
+  Vector bottomRight() const;
+
+  Vector topLeft() const;
+  Vector topRight() const;
+
+  bool operator==(const AABB &other) const;
+
+  friend std::size_t hash_value(const AABB &box);
+
+private:
+  Int m_xmin;
+  Int m_xmax;
+  Int m_ymin;
+  Int m_ymax;
+};
+
+} // namespace aoc::integer
+
+namespace std {
+
+template <> struct hash<aoc::integer::AABB> {
+  std::size_t operator()(const aoc::integer::AABB &pos) const noexcept;
+};
+
+template <> struct formatter<aoc::integer::AABB> {
+  constexpr auto parse(std::format_parse_context &ctx) { return ctx.begin(); }
+
+  auto format(const aoc::integer::AABB &box, std::format_context &ctx) const {
+    return std::format_to(ctx.out(), "[({}, {}), ({}, {})]", box.xmin(),
+                          box.xmax(), box.ymin(), box.ymax());
   }
 };
 
