@@ -32,14 +32,7 @@ struct Mesh {
   std::vector<Face> faces;
 };
 
-struct NewFaceData {
-  std::optional<Index> from_existing;
-  std::optional<Index> from_new;
-};
-
 template <typename Data> using IndexMap = std::unordered_map<Index, Data>;
-
-using OverlayResult = IndexMap<NewFaceData>;
 
 using IndexComparator = std::function<bool(const Index &, const Index &)>;
 
