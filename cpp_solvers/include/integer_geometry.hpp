@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <format>
 #include <functional>
+#include <utility>
 
 namespace aoc::integer {
 
@@ -33,6 +34,28 @@ struct Vector {
   Int x{0};
   Int y{0};
 };
+
+enum class CardinalDirection { east, north, west, south };
+
+inline CardinalDirection oppositeDirection(const CardinalDirection dir) {
+  switch (dir) {
+  case CardinalDirection::east:
+    return CardinalDirection::west;
+  case CardinalDirection::north:
+    return CardinalDirection::south;
+  case CardinalDirection::west:
+    return CardinalDirection::east;
+  case CardinalDirection::south:
+    return CardinalDirection::north;
+  }
+  std::unreachable();
+}
+
+const auto cards = std::unordered_map<CardinalDirection, Vector>{
+    {CardinalDirection::east, Vector{1, 0}},
+    {CardinalDirection::north, Vector{0, 1}},
+    {CardinalDirection::west, Vector{-1, 0}},
+    {CardinalDirection::south, Vector{0, -1}}};
 
 } // namespace aoc::integer
 
