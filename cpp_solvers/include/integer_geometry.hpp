@@ -35,6 +35,10 @@ struct Vector {
   Int y{0};
 };
 
+inline Int manhattanDistance(const Vector &A, const Vector &B) {
+  return std::abs(A.x - B.x) + std::abs(A.y - B.y);
+}
+
 enum class CardinalDirection { east, north, west, south };
 
 inline CardinalDirection oppositeDirection(const CardinalDirection dir) {
@@ -56,6 +60,10 @@ const auto cardinal_directions = std::unordered_map<CardinalDirection, Vector>{
     {CardinalDirection::north, Vector{0, 1}},
     {CardinalDirection::west, Vector{-1, 0}},
     {CardinalDirection::south, Vector{0, -1}}};
+
+const auto indexed_cardinal_directions = std::array<CardinalDirection, 4>{
+    CardinalDirection::east, CardinalDirection::north, CardinalDirection::west,
+    CardinalDirection::south};
 
 inline std::optional<CardinalDirection> getCardinalDirection(const Vector &v) {
   if (v.x != 0 and v.y != 0) {
